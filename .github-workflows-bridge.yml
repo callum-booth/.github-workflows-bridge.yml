@@ -1,0 +1,25 @@
+name: VRM Traccar Bridge
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python traccar_bridge.py
+        env:
+          VRM_TOKEN: ${{ secrets.VRM_TOKEN }}
+          TRACCAR_URL: ${{ secrets.TRACCAR_URL }}
+          TRACCAR_USER: ${{ secrets.TRACCAR_USER }}
+          TRACCAR_PASS: ${{ secrets.TRACCAR_PASS }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
